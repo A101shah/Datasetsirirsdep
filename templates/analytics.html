@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Exploratory Analytics</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Exploratory Data Analysis</h1>
+
+<h3>Dataset Preview</h3>
+
+{{ table | safe }}
+
+<h3>Dataset Shape</h3>
+
+<p>{{ shape }}</p>
+
+<h3>Data Types</h3>
+
+{{ dtypes | safe }}
+
+<h3>Missing Values</h3>
+
+{{ missing | safe }}
+
+<h3>Statistical Summary</h3>
+
+{{ summary | safe }}
+
+</div>
+
+</body>
+</html>

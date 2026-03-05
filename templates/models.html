@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Machine Learning Models</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Machine Learning Models</h1>
+
+<form action="/run_model" method="POST">
+
+<label>Problem Type</label>
+<select name="problem_type">
+
+<option value="classification">Classification</option>
+<option value="regression">Regression</option>
+
+</select>
+
+<br><br>
+
+<label>Target Variable</label>
+<select name="target">
+
+{% for col in columns %}
+<option value="{{col}}">{{col}}</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Feature Columns</label>
+
+{% for col in columns %}
+
+<input type="checkbox" name="features" value="{{col}}"> {{col}} <br>
+
+{% endfor %}
+
+<br>
+
+<label>Test Size</label>
+<input type="number" step="0.1" name="test_size" value="0.2">
+
+<br><br>
+
+<button type="submit">Evaluate Model</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
